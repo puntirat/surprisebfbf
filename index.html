@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>💌 สำหรับคนพิเศษ</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Noto+Sans+Thai:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+<style>
+/* ── Variables ─────────────────────────────── */
+:root{
+  --cream:#FFF5EE;
+  --rose:#FF6B8A;
+  --rose-d:#E84B6A;
+  --peach:#FFB5A7;
+  --lav:#E8AADF;
+  --lav-d:#C77DBB;
+  --mint:#A8E6D4;
+  --yellow:#FFE066;
+  --text:#5C2D4A;
+  --soft:#C9889F;
+  --white:#FFFFFF;
+  --card-r:2.8rem;
+}
+
+/* ── Reset ──────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:'Noto Sans Thai',sans-serif;background:var(--cream);color:var(--text);cursor:none}
+
+/* ── Custom cursor ──────────────────────────── */
+#cursor{
+  position:fixed;width:28px;height:28px;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  font-size:20px;line-height:28px;text-align:center;
+  transition:transform .12s ease;
+}
+body:active #cursor{transform:translate(-50%,-50%) scale(0.75)}
+
+/* ── Aurora background ──────────────────────── */
+.aurora{
+  position:fixed;inset:0;z-index:0;overflow:hidden;
+  background:linear-gradient(145deg,#FFF0F5 0%,#FEE8F8 40%,#FFF3E8 80%,#FFEAF5 100%);
+}
+.blob{
+  position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;
+  animation:blobDrift linear infinite alternate;
+}
+.b1{width:500px;height:500px;background:radial-gradient(#FFB5C8,#FFD6E7);top:-100px;left:-100px;animation-duration:18s}
+.b2{width:400px;height:400px;background:radial-gradient(#E8D5F5,#C9ABEE);top:30%;right:-80px;animation-duration:22s;animation-delay:-8s}
+.b3{width:350px;height:350px;background:radial-gradient(#FFE4B5,#FFDDD6);bottom:-80px;left:20%;animation-duration:16s;animation-delay:-4s}
+.b4{width:300px;height:300px;background:radial-gradient(#B5EBD6,#A8D8EA);top:10%;left:40%;animation-duration:20s;animation-delay:-12s}
+@keyframes blobDrift{
+  0%{transform:translate(0,0) scale(1)}
+  33%{transform:translate(40px,-30px) scale(1.08)}
+  66%{transform:translate(-20px,50px) scale(.95)}
+  100%{transform:translate(30px,20px) scale(1.04)}
+}
+
+/* ── Floating deco ──────────────────────────── */
+#floatLayer{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.flt{position:absolute;bottom:-40px;font-size:1.3rem;animation:floatUp linear infinite;opacity:0}
+@keyframes floatUp{
+  0%{transform:translateY(0) rotate(-8deg);opacity:0}
+  8%{opacity:.9}
+  88%{opacity:.5}
+  100%{transform:translateY(-105vh) rotate(12deg);opacity:0}
+}
+
+/* ── Sparkle stars ──────────────────────────── */
+.sparkle-field{position:fixed;inset:0;pointer-events:none;z-index:1}
+.sp{
+  position:absolute;font-size:.9rem;
+  animation:sparkleTwinkle ease-in-out infinite alternate;
+  opacity:.6;
+}
+@keyframes sparkleTwinkle{from{opacity:.1;transform:scale(.6)}to{opacity:.8;transform:scale(1.3)}}
+
+/* ── Slider ─────────────────────────────────── */
+#slider{position:relative;width:100%;height:100vh;z-index:2}
+
+/* ── Slide ──────────────────────────────────── */
+.slide{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:1.5rem;
+  opacity:0;pointer-events:none;
+  transition:opacity .5s ease,transform .5s cubic-bezier(.4,0,.2,1);
+  transform:translateY(40px) scale(.97);
+}
+.slide.active{opacity:1;pointer-events:all;transform:translateY(0) scale(1)}
+.slide.exit{opacity:0;transform:translateY(-40px) scale(.97)}
+
+/* ── Card ───────────────────────────────────── */
+.card{
+  position:relative;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-radius:var(--card-r);
+  padding:2.8rem 2.5rem 2.6rem;
+  max-width:430px;width:100%;
+  text-align:center;
+  box-shadow:
+    0 0 0 3px rgba(255,107,138,.18),
+    0 12px 50px rgba(200,80,120,.18),
+    0 3px 14px rgba(200,80,120,.1);
+  overflow:visible;
+}
+
+/* card corner stickers */
+.card::before,.card::after{
+  position:absolute;font-size:1.6rem;
+  animation:wiggleSticker 4s ease-in-out infinite;
+}
+.card::before{content:attr(data-sticker-tl);top:-18px;left:-10px;transform:rotate(-18deg)}
+.card::after {content:attr(data-sticker-br);bottom:-16px;right:-8px;transform:rotate(14deg)}
+@keyframes wiggleSticker{
+  0%,100%{transform:rotate(var(--r,18deg)) scale(1)}
+  50%{transform:rotate(calc(var(--r,18deg) * -1)) scale(1.15)}
+}
+.card::before{--r:-18deg}
+.card::after {--r:14deg}
+
+/* side stickers */
+.sticker-side{
+  position:absolute;font-size:1.4rem;
+  animation:wiggleSticker 3.5s ease-in-out infinite;
+}
+.sticker-tl{top:-20px;left:-12px;transform:rotate(-20deg)}
+.sticker-tr{top:-18px;right:-12px;transform:rotate(16deg);animation-delay:.8s}
+.sticker-br{bottom:-18px;right:-10px;transform:rotate(12deg);animation-delay:1.4s}
+.sticker-bl{bottom:-20px;left:-12px;transform:rotate(-14deg);animation-delay:.4s}
+
+/* color accent strip */
+.card-strip{
+  position:absolute;top:0;left:0;right:0;height:7px;
+  border-radius:var(--card-r) var(--card-r) 0 0;
+  background:var(--strip,linear-gradient(90deg,#FF6B8A,#FFB5A7));
+}
+
+/* ── Big emoji ──────────────────────────────── */
+.emoji-big{
+  font-size:4.5rem;margin-bottom:.8rem;display:block;
+  animation:emojiPop .7s cubic-bezier(.36,.07,.19,.97) both,emojiFloat 3s ease-in-out infinite;
+  animation-delay:0s,.7s;
+}
+@keyframes emojiPop{
+  0%{transform:scale(0) rotate(-20deg);opacity:0}
+  60%{transform:scale(1.18) rotate(5deg)}
+  80%{transform:scale(.94) rotate(-2deg)}
+  100%{transform:scale(1) rotate(0);opacity:1}
+}
+@keyframes emojiFloat{
+  0%,100%{transform:translateY(0) rotate(-2deg)}
+  50%{transform:translateY(-10px) rotate(2deg)}
+}
+
+/* ── Typography ─────────────────────────────── */
+.title{
+  font-family:'Caveat',cursive;
+  font-size:2.2rem;font-weight:700;
+  color:var(--text);line-height:1.3;
+  margin-bottom:.45rem;
+  animation:fadeSlideUp .55s ease both;animation-delay:.2s;
+}
+.sub{
+  font-size:.95rem;color:var(--soft);font-weight:300;
+  margin-bottom:2rem;
+  animation:fadeSlideUp .55s ease both;animation-delay:.32s;
+}
+@keyframes fadeSlideUp{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ── Buttons ─────────────────────────────────── */
+.btn-wrap{
+  display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;
+  animation:fadeSlideUp .55s ease both;animation-delay:.42s;
+  min-height:60px;position:relative;
+}
+
+.btn-yes{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,var(--rose),var(--rose-d));
+  color:#fff;border:none;border-radius:60px;
+  padding:.85rem 2rem;
+  font-family:'Noto Sans Thai',sans-serif;font-size:1.05rem;font-weight:500;
+  cursor:none;
+  box-shadow:0 6px 22px rgba(255,107,138,.45);
+  transition:transform .2s ease,box-shadow .2s ease;
+  letter-spacing:.02em;
+}
+.btn-yes::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);
+  transform:translateX(-100%);
+  transition:transform .55s ease;
+}
+.btn-yes:hover::before{transform:translateX(100%)}
+.btn-yes:hover{transform:translateY(-4px) scale(1.05);box-shadow:0 10px 32px rgba(255,107,138,.5)}
+.btn-yes:active{transform:scale(.96)}
+
+.btn-no{
+  background:#FFF0F5;color:#C9889F;
+  border:2px dashed #F0B5CA;border-radius:60px;
+  padding:.82rem 1.6rem;
+  font-family:'Noto Sans Thai',sans-serif;font-size:1.05rem;
+  cursor:none;
+  transition:left .25s cubic-bezier(.4,0,.2,1),top .25s cubic-bezier(.4,0,.2,1),font-size .2s,padding .2s,opacity .3s;
+  position:relative;white-space:nowrap;
+}
+
+/* ── Progress hearts ────────────────────────── */
+#progress{
+  position:fixed;bottom:1.6rem;left:50%;transform:translateX(-50%);
+  display:flex;gap:.45rem;z-index:10;
+}
+.pheart{
+  font-size:1rem;opacity:.3;
+  transition:opacity .3s,transform .3s;
+  filter:grayscale(1);
+}
+.pheart.done{opacity:1;filter:none;transform:scale(1.3)}
+.pheart.active{opacity:1;filter:none;transform:scale(1.5);animation:heartbeat .6s ease infinite alternate}
+@keyframes heartbeat{from{transform:scale(1.4)}to{transform:scale(1.6)}}
+
+/* ── Final slide ────────────────────────────── */
+.final-card{
+  background:linear-gradient(160deg,#fff5f8,#ffe4f0,#fff0f8);
+  border:3px solid rgba(255,107,138,.25);
+}
+.kiss-wrap{
+  position:relative;margin-bottom:.5rem;display:inline-block;
+}
+.kiss{
+  font-size:6rem;display:block;
+  animation:kissEntrance .9s cubic-bezier(.36,.07,.19,.97) both,kissFloat 2.5s ease-in-out infinite;
+  animation-delay:0s,.9s;
+}
+@keyframes kissEntrance{
+  0%{transform:scale(0) rotate(-30deg);opacity:0}
+  60%{transform:scale(1.25) rotate(8deg)}
+  80%{transform:scale(.92)}
+  100%{transform:scale(1) rotate(0);opacity:1}
+}
+@keyframes kissFloat{
+  0%,100%{transform:translateY(0) rotate(-3deg) scale(1)}
+  50%{transform:translateY(-14px) rotate(3deg) scale(1.04)}
+}
+.ring{
+  position:absolute;top:50%;left:50%;
+  width:90px;height:90px;
+  border-radius:50%;
+  border:3px solid rgba(255,107,138,.4);
+  transform:translate(-50%,-50%) scale(0);
+  animation:ringExpand 1.2s ease-out both;
+}
+.ring:nth-child(2){animation-delay:.25s;border-color:rgba(232,170,223,.4)}
+.ring:nth-child(3){animation-delay:.5s;border-color:rgba(255,181,167,.4)}
+@keyframes ringExpand{
+  0%{transform:translate(-50%,-50%) scale(0);opacity:1}
+  100%{transform:translate(-50%,-50%) scale(2.8);opacity:0}
+}
+
+.final-title{
+  font-family:'Caveat',cursive;font-size:4.5rem;font-weight:700;
+  background:linear-gradient(135deg,#FF4D79,#FF85A1,#FFB5A7);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:fadeSlideUp .6s ease both;animation-delay:.5s;
+  line-height:1;margin-bottom:.4rem;
+}
+.final-sub{
+  font-size:1.05rem;color:var(--soft);
+  animation:fadeSlideUp .6s ease both;animation-delay:.75s;
+}
+
+/* confetti canvas */
+#confettiCanvas{
+  position:fixed;inset:0;pointer-events:none;z-index:20;
+}
+
+/* ── Responsive ─────────────────────────────── */
+@media(max-width:480px){
+  .card{padding:2.2rem 1.6rem 2rem;border-radius:2.2rem}
+  .title{font-size:1.8rem}
+  .emoji-big{font-size:3.6rem}
+  .final-title{font-size:3.6rem}
+  .kiss{font-size:5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div id="cursor">🩷</div>
+
+<!-- Aurora bg -->
+<div class="aurora">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="blob b4"></div>
+</div>
+
+<!-- Sparkle field -->
+<div class="sparkle-field" id="sparkleField"></div>
+
+<!-- Float layer -->
+<div id="floatLayer"></div>
+
+<!-- Confetti canvas -->
+<canvas id="confettiCanvas"></canvas>
+
+<!-- Slides -->
+<div id="slider">
+
+  <!-- INTRO -->
+  <div class="slide active" id="s0">
+    <div class="card"
+      data-sticker-tl="🌸" data-sticker-br="💌">
+      <div class="card-strip" style="--strip:linear-gradient(90deg,#FF6B8A,#FFB5A7)"></div>
+      <span class="sticker-side sticker-tr">✨</span>
+      <span class="sticker-side sticker-bl">🎀</span>
+      <span class="emoji-big">💌</span>
+      <h1 class="title">มีเรื่องอยากถาม<br>นิดนึงนะ~</h1>
+      <p class="sub">ขอตอบตรงๆ ได้เลยน้า หวานๆ ด้วยล่ะ 🍓</p>
+      <div class="btn-wrap">
+        <button class="btn-yes" onclick="nextSlide()">ได้เลย! ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q1 -->
+  <div class="slide" id="s1">
+    <div class="card"
+      data-sticker-tl="💕" data-sticker-br="🌷">
+      <div class="card-strip" style="--strip:linear-gradient(90deg,#FF6B8A,#E8AADF)"></div>
+      <span class="sticker-side sticker-tr">🌸</span>
+      <span class="sticker-side sticker-bl">💫</span>
+      <span class="emoji-big">🥺</span>
+      <h1 class="title">รักเค้ามั้ย?</h1>
+      <p class="sub">คิดดีๆ นะ อย่าตอบผิด 👀</p>
+      <div class="btn-wrap">
+        <button class="btn-yes" onclick="nextSlide()">รักมากกกก 💕</button>
+        <button class="btn-no" id="no1"
+          onmouseover="runAway(this)"
+          ontouchstart="runAway(this)">ไม่รัก</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="slide" id="s2">
+    <div class="card"
+      data-sticker-tl="🐻" data-sticker-br="🍰">
+      <div class="card-strip" style="--strip:linear-gradient(90deg,#E8AADF,#FFB5A7)"></div>
+      <span class="sticker-side sticker-tr">🍓</span>
+      <span class="sticker-side sticker-bl">🎀</span>
+      <span class="emoji-big">🐻</span>
+      <h1 class="title">ชอบเค้ามั้ย?</h1>
+      <p class="sub">ต้องตอบให้ถูกนะ~ 🐾</p>
+      <div class="btn-wrap">
+        <button class="btn-yes" onclick="nextSlide()">ชอบสุดๆ เลย 🌷</button>
+        <button class="btn-no" id="no2"
+          onmouseover="runAway(this)"
+          ontouchstart="runAway(this)">ไม่ชอบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="slide" id="s3">
+    <div class="card"
+      data-sticker-tl="🤗" data-sticker-br="🫶">
+      <div class="card-strip" style="--strip:linear-gradient(90deg,#A8E6D4,#FFE066)"></div>
+      <span class="sticker-side sticker-tr">🌙</span>
+      <span class="sticker-side sticker-bl">⭐</span>
+      <span class="emoji-big">🤗</span>
+      <h1 class="title">อยากกอดเค้ามั้ย?</h1>
+      <p class="sub">กอดแน่นๆ เลยน้า 🫂</p>
+      <div class="btn-wrap">
+        <button class="btn-yes" onclick="nextSlide()">อยากมากเลย 🫂</button>
+        <button class="btn-no" id="no3"
+          onmouseover="runAway(this)"
+          ontouchstart="runAway(this)">ไม่อยาก</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="slide" id="s4">
+    <div class="card"
+      data-sticker-tl="🌙" data-sticker-br="💫">
+      <div class="card-strip" style="--strip:linear-gradient(90deg,#C9ABEE,#A8D8EA)"></div>
+      <span class="sticker-side sticker-tr">✨</span>
+      <span class="sticker-side sticker-bl">🌸</span>
+      <span class="emoji-big">🌙</span>
+      <h1 class="title">คิดถึงเค้ามั้ย?</h1>
+      <p class="sub">ก่อนนอนมีนึกถึงบ้างมั้ย 🌛</p>
+      <div class="btn-wrap">
+        <button class="btn-yes" onclick="nextSlide()">คิดถึงตลอดเลย 💫</button>
+        <button class="btn-no" id="no4"
+          onmouseover="runAway(this)"
+          ontouchstart="runAway(this)">ไม่คิดถึง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="slide" id="s5">
+    <div class="card"
+      data-sticker-tl="✨" data-sticker-br="🎊">
+      <div class="card-strip" style="--strip:linear-gradient(90deg,#FFE066,#FF6B8A)"></div>
+      <span class="sticker-side sticker-tr">🍭</span>
+      <span class="sticker-side sticker-bl">💝</span>
+      <span class="emoji-big">✨</span>
+      <h1 class="title">แน่ใจนะที่ตอบ<br>มาทั้งหมด?</h1>
+      <p class="sub">ไม่มีโกงนะ สัญญาด้วย 🤙</p>
+      <div class="btn-wrap">
+        <button class="btn-yes" onclick="nextSlide()">แน่ใจมากกก 💖</button>
+        <button class="btn-no" id="no5"
+          onmouseover="runAway(this)"
+          ontouchstart="runAway(this)">ไม่แน่ใจ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINAL -->
+  <div class="slide" id="s6">
+    <div class="card final-card">
+      <div class="kiss-wrap">
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <span class="kiss">💋</span>
+      </div>
+      <h1 class="final-title">จุ๊บุ</h1>
+      <p class="final-sub">ขอบคุณที่รักเค้านะ 🥹 ไม่ได้เลวใช่มั้ย hehe 💕</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- Progress hearts -->
+<div id="progress"></div>
+
+<script>
+/* ── Cursor ───────────────────────────────── */
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top  = e.clientY + 'px';
+});
+
+/* ── Sparkle field ───────────────────────── */
+const sparkleEmojis = ['✨','⭐','💫','🌟','✦','✧'];
+const sf = document.getElementById('sparkleField');
+for(let i=0;i<18;i++){
+  const s = document.createElement('div');
+  s.className='sp';
+  s.textContent = sparkleEmojis[i%sparkleEmojis.length];
+  s.style.left  = Math.random()*100+'vw';
+  s.style.top   = Math.random()*100+'vh';
+  s.style.animationDuration = (2+Math.random()*4)+'s';
+  s.style.animationDelay   = (-Math.random()*4)+'s';
+  sf.appendChild(s);
+}
+
+/* ── Float layer ─────────────────────────── */
+const floatItems = ['💕','💖','💗','💓','🌸','🌷','🍓','🎀','✨','💝','🩷','🍭'];
+const fl = document.getElementById('floatLayer');
+function spawnFloat(){
+  const el = document.createElement('div');
+  el.className='flt';
+  el.textContent = floatItems[Math.floor(Math.random()*floatItems.length)];
+  el.style.left = Math.random()*100+'vw';
+  const dur = 7+Math.random()*9;
+  el.style.animationDuration = dur+'s';
+  el.style.animationDelay   = '0s';
+  el.style.fontSize = (.8+Math.random()*1)+'rem';
+  fl.appendChild(el);
+  setTimeout(()=>el.remove(), dur*1000+500);
+}
+for(let i=0;i<10;i++) setTimeout(spawnFloat, i*300);
+setInterval(spawnFloat, 900);
+
+/* ── Slides & progress ───────────────────── */
+const slides = [...document.querySelectorAll('.slide')];
+const total  = slides.length;
+let   cur    = 0;
+
+const prog = document.getElementById('progress');
+for(let i=0;i<total;i++){
+  const h=document.createElement('div');
+  h.className='pheart'+(i===0?' active':'');
+  h.textContent='🩷';
+  prog.appendChild(h);
+}
+
+function updateProgress(idx){
+  document.querySelectorAll('.pheart').forEach((h,i)=>{
+    h.classList.toggle('active', i===idx);
+    h.classList.toggle('done',   i<idx);
+  });
+}
+
+function nextSlide(){
+  if(cur>=total-1) return;
+  const prev=slides[cur];
+  prev.classList.add('exit');
+  prev.classList.remove('active');
+  setTimeout(()=>prev.classList.remove('exit'),520);
+
+  cur++;
+  const next=slides[cur];
+  next.classList.add('active');
+  updateProgress(cur);
+  resetCardAnim(next);
+
+  if(cur===total-1) setTimeout(startFinal, 400);
+}
+
+function resetCardAnim(slide){
+  // Re-trigger animations
+  const els = slide.querySelectorAll('.emoji-big,.title,.sub,.btn-wrap,.kiss,.final-title,.final-sub,.ring');
+  els.forEach(el=>{
+    el.style.animation='none';
+    void el.offsetHeight;
+    el.style.animation='';
+  });
+  // Reset no button
+  const nb = slide.querySelector('.btn-no');
+  if(nb){
+    nb.style.cssText='position:relative;white-space:nowrap;';
+    nb._escapes=0;
+    nb._origText=nb.textContent;
+  }
+  const wrap = slide.querySelector('.btn-wrap');
+  if(wrap) wrap.style.minHeight='60px';
+}
+
+/* ── Runaway no-button ───────────────────── */
+function runAway(btn){
+  const wrap = btn.parentElement;
+  if(!btn._escapes) btn._escapes=0;
+  btn._escapes++;
+
+  // On first escape: lock wrap height so card doesn't collapse, then go absolute
+  if(btn._escapes===1){
+    const wh = wrap.getBoundingClientRect().height;
+    wrap.style.minHeight = wh+'px';
+    // Snapshot current position before going absolute
+    const bRect = btn.getBoundingClientRect();
+    const wRect = wrap.getBoundingClientRect();
+    btn.style.position='absolute';
+    btn.style.left=(bRect.left - wRect.left)+'px';
+    btn.style.top =(bRect.top  - wRect.top )+'px';
+  }
+
+  // Shrink each escape
+  const scale = Math.max(.4, 1 - btn._escapes*.15);
+  btn.style.fontSize = (1.05*scale)+'rem';
+  btn.style.padding  = `${.82*scale}rem ${1.6*scale}rem`;
+
+  // Move to random spot within wrapper
+  const wRect = wrap.getBoundingClientRect();
+  const bRect = btn.getBoundingClientRect();
+  const maxX = wRect.width  - bRect.width  - 8;
+  const maxY = wRect.height - bRect.height - 8;
+  const rx = Math.max(0, Math.random()*maxX);
+  const ry = Math.max(0, Math.random()*maxY);
+  btn.style.left=rx+'px';
+  btn.style.top =ry+'px';
+
+  // Scared face after 3 escapes
+  if(btn._escapes===3){
+    const base = btn._origText || btn.textContent.replace('😨 ','');
+    btn.textContent = '😨 '+base;
+  }
+  if(btn._escapes>=5){
+    btn.style.opacity='0';
+    btn.style.pointerEvents='none';
+  }
+}
+
+/* ── Final confetti ──────────────────────── */
+const canvas = document.getElementById('confettiCanvas');
+const ctx    = canvas.getContext('2d');
+let pieces   = [];
+let animId   = null;
+
+function startFinal(){
+  canvas.width  = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const colors = ['#FF6B8A','#FFB5A7','#E8AADF','#A8E6D4','#FFE066','#FF85A1','#C9ABEE'];
+  const shapes = ['❤️','💕','🌸','✨','💖','🩷'];
+
+  pieces = [];
+  for(let i=0;i<120;i++){
+    const isEmoji = Math.random()>.5;
+    pieces.push({
+      x:   Math.random()*canvas.width,
+      y:   -20 - Math.random()*canvas.height*.5,
+      vx:  (Math.random()-.5)*3,
+      vy:  1.5+Math.random()*3,
+      rot: Math.random()*360,
+      vr:  (Math.random()-.5)*6,
+      size: isEmoji? 16+Math.random()*14 : 8+Math.random()*10,
+      color: colors[Math.floor(Math.random()*colors.length)],
+      emoji: isEmoji? shapes[Math.floor(Math.random()*shapes.length)] : null,
+      life:  1,
+    });
+  }
+
+  if(animId) cancelAnimationFrame(animId);
+  dropConfetti();
+}
+
+function dropConfetti(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  let alive=false;
+  pieces.forEach(p=>{
+    p.x  +=p.vx; p.y+=p.vy;
+    p.rot+=p.vr;
+    p.vy +=.06;
+    if(p.y<canvas.height+40) alive=true;
+
+    ctx.save();
+    ctx.globalAlpha=Math.max(0, 1-(p.y/(canvas.height*.85)));
+    ctx.translate(p.x,p.y);
+    ctx.rotate(p.rot*Math.PI/180);
+
+    if(p.emoji){
+      ctx.font=p.size+'px serif';
+      ctx.textAlign='center';
+      ctx.textBaseline='middle';
+      ctx.fillText(p.emoji,0,0);
+    } else {
+      ctx.fillStyle=p.color;
+      ctx.beginPath();
+      if(Math.random()>.7){
+        // circle
+        ctx.arc(0,0,p.size/2,0,Math.PI*2);
+      } else {
+        // rect
+        ctx.rect(-p.size/2,-p.size*.3,p.size,p.size*.6);
+      }
+      ctx.fill();
+    }
+    ctx.restore();
+  });
+
+  if(alive) animId=requestAnimationFrame(dropConfetti);
+  else setTimeout(()=>{ctx.clearRect(0,0,canvas.width,canvas.height)},100);
+}
+
+window.addEventListener('resize',()=>{
+  canvas.width =window.innerWidth;
+  canvas.height=window.innerHeight;
+});
+</script>
+</body>
+</html>
